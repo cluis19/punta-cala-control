@@ -1,0 +1,36 @@
+{
+  "name": "farito",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Farito: reservations for restaurants. First customer: Restaurante Punta Cala.",
+  "scripts": {
+    "tokens": "cp ../design/tokens.css src/styles/tokens.css && cp ../design/primitives/components.css src/styles/components.css && cp ../design/tailwind.preset.cjs ./tailwind.preset.cjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "test:critical": "node tests/e2e/critical.mjs",
+    "test:features": "node tests/e2e/features.mjs"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.10",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.0",
+    "next": "^16.4.6",
+    "pg": "^8.23.1",
+    "postcss": "^8.5.33",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.5",
+    "axe-core": "^4.14.1"
+  }
+}

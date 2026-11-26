@@ -1,0 +1,115 @@
+feature,area,priority,original,clone,notes
+"Multi-tenant accounts: organisation,  venues,  users,  roles and permissions",Platform,must,"QA,PL,KK,CM,YU",partial,"Tenant = organisation; every row scoped to venue/org. Roles: owner / manager / floor / kitchen / staff (PIN login for staff devices in KK) | BUILD: Roles owner/manager/host/staff enforced in the API; one venue per org in the UI; sign-in is PIN, not Supabase Auth"
+Multi-venue management from one panel,Platform,should,"QA,PL,KK,CM,YU",no,Chains and groups are the upsell tier in all products
+Staff PIN login on shared device,Platform,should,KK,yes,"4-digit PIN; also used for clock-in | BUILD: 4-digit PIN, 5 wrong tries lock 5 min; weak for owner/manager, see build-log | OPS: 4-8 digits; owner and manager 6+; lockout; Entrar button"
+Audit trail: who did what and when,Platform,should,"KK,YU",yes,"Sells compliance; cheap if built from day one | BUILD: Changes are logged by database triggers; the actor is not recorded yet (PIN sessions are not database users) | OPS: triggers record who (staff member), what and when; no history screen yet"
+Multi-language guest surfaces (ES/EN),Platform,should,"KV,CM,QA",yes,"Kavuo ES+EN from day one; CM 8 languages | BUILD: es, en, fr, de"
+Online reservation widget (guest-facing),Reservations,must,"CM,KV,QA",yes,Core loop. Capacity per shift/zone | BUILD: Public booking page /r/{slug}/reservar. Not yet an embeddable widget
+Reservation agenda and day view (staff),Reservations,must,"CM,KV,QA",yes,"Confirm with one click | BUILD: S12, refreshes every 20 s, any day"
+Shifts / service periods with capacity limits,Reservations,must,"KV,QA,CM",partial,"Aforo por turno. Needs exclusion constraint, see architecture | BUILD: Engine and seed done; no screen to edit shifts (read-only in Ajustes)"
+Floor plan editor and table assignment,Reservations,must,"CM,KV,QA,PL",partial,"Plano de sala; CM 'smart' assignment is a could | BUILD: Assignment on the plan done (S13/S14); no layout editor, layout comes from the database"
+Smart table assignment,Reservations,could,CM,no,Optimisation; start with manual
+Confirmations and automatic reminders (SMS/email),Reservations,must,"KV,QA,CM",yes,"Reduces no-shows (claims: QA -30%,  CM up to -80%) | BUILD: Confirmation and 24 h reminder by email, SMS or WhatsApp (Twilio) with channel preference NOTIFY_CHANNELS; one message per event; tested with logged delivery. Not yet tested with real Twilio/Resend keys; WhatsApp needs Meta-approved templates"
+Deposits / prepayment / card guarantee at booking,Reservations,should,"CM,KV,QA",no,Via Stripe. Pro-tier in KV; CM retention is add-on
+No-show risk score,Reservations,could,CM,partial,Rules first; ML later | BUILD: No score; the repeat no-show list and the lead-time / party-size breakdown give the signal
+Waitlist (automatic fill of cancellations),Reservations,should,"CM,KV",yes,"Pro/Premium tier in both | BUILD: Guest joins from the booking page (day full or no suitable hour) or staff add by phone; the job offers freed tables by order of arrival, max 3 open offers per day, 2 h to book; tested"
+Reservations from Google (Reserve with Google),Reservations,could,"QA,KV",no,Needs Google partner approval. Skip in MVP
+Booking link for social/Instagram,Reservations,should,"QA,CM",no,Just a public URL
+Experiences / pre-paid tasting menus / ticketed events,Reservations,could,"CM,QA",no,CM fine dining/beach club/nightlife segments
+Guest lists / QR entry control,Reservations,could,CM,no,Nightlife segment only
+Multi-channel reservation inbox,Reservations,could,CM,no,Channel manager: depends on third-party partnerships
+Reservation widget on existing website,Reservations,should,"KV,CM",no,Embeddable iframe/script
+"Digital menu (categories,  items,  photos,  allergens)",Menu,must,"KV,QA,PL",yes,"Shared by web/QR/POS. Single source of truth | BUILD: Staff editor (manager+), public page es/en/fr/de with the 14 EU allergens, prices, sold-out toggle for host; photos not built"
+Multiple menus (daily menu / special menus),Menu,should,"KV,QA",no,Menu del dia
+Modifiers and extras,Menu,must,"QA,PL",no,Needed by POS and ordering
+Menu QR code,Menu,must,"KV,QA",yes,"Static QR per venue/table | BUILD: Printable SVG QR to the public menu, per language"
+Auto-translate menu and website,Menu,could,KV,no,LLM translation
+Out-of-stock item auto-hiding,Menu,should,QA,partial,Depends on stock | BUILD: Manual sold-out toggle only (no stock yet)
+Restaurant website builder,Web,should,"KV,QA",no,KV: import from Google Business listing and generate site in ~30s. QA sells it as 250 EUR add-on
+Website from Google Business Profile import,Web,could,KV,no,Needs Google Places API (public API)
+Custom domain,Web,could,"KV,QA",no,Pro tier in KV
+Local SEO basics,Web,could,"KV,QA",no,Meta tags and schema.org Restaurant
+"POS: order taking,  tables,  split bills,  payment",POS,must,"QA,PL",no,Core of QA/PL. Tablet/web
+Waiter handheld ordering (comandero),POS,must,QA,no,"On staff phones, no extra licences"
+Kitchen display system (KDS),POS,must,"QA,PL",no,Realtime tickets with timers
+Cash drawer open/close and reconciliation,POS,should,QA,no,Apertura/cierre/arqueo
+Tickets and invoices,POS,must,"QA,PL",no,Invoice numbering rules are regional law
+"Discounts,  tips,  refunds",POS,should,QA,no,
+Integrated card terminal,POS,could,PL,no,Revolut/Square terminals in PL. Hardware partner dependent
+Self-service kiosk mode,POS,could,PL,no,PL calls it FLIP: POS flips to kiosk
+Customer-facing pay at table via QR,Ordering,should,"QA,PL,CM",no,Stripe Checkout. Tips support
+QR table ordering,Ordering,should,"QA,PL",no,
+Online ordering: pickup,Ordering,should,"QA,PL,CM",no,Commission-free is the pitch
+Online ordering: home delivery with zones and fees,Ordering,should,"QA,PL",no,Zones by postcode/radius/map; min order; free-delivery threshold
+Own-fleet driver app and dispatch map,Ordering,could,"QA,PL",no,PL calls it REN
+"Third-party delivery integration (Uber Eats,  Just Eat,  Glovo)",Integrations,could,"QA,PL",no,Partner API access required. Via Deliverect-type aggregator instead
+"Guest CRM: profiles,  visit history,  preferences,  allergies",CRM,must,"CM,QA,KV,PL",partial,"Guest data belongs to the venue. Export anytime | BUILD: Guests are stored and shown in the agenda (visits, allergies, phone); no CRM list or profile screen"
+Customer segments (new / regular / lapsed),CRM,should,"QA,CM",no,
+"Floor assistant: recognise regular guest,  notes,  favourites",CRM,could,QA,no,Reads CRM at seating time
+"Loyalty: digital stamps,  rewards,  gift cards",CRM,could,"QA,PL",no,
+Promotions and discount codes,CRM,should,"QA,PL",no,"Happy hour, limits, measured redemptions"
+Email / SMS marketing campaigns,Marketing,should,"QA,CM",no,Resend + SMS provider
+WhatsApp marketing and assistant,Marketing,could,"QA,KV,CM",no,WhatsApp Business API. Template approval and costs
+Review management (read/respond to Google reviews),Marketing,could,"QA,CM",no,Google Business API; AI-drafted replies
+Upselling suggestions in order/booking flow,Marketing,could,"QA,CM",no,
+AI voice receptionist (phone reservations/orders),AI,could,"KV,QA,CM",no,All three sell it as an add-on. Telephony + LLM. High cost/risk
+AI WhatsApp reservation assistant,AI,could,"KV,CM",no,
+Natural-language business assistant,AI,could,"YU,QA",no,Yulia (YU): ask questions in plain language about sales/costs
+AI daily summary and anomaly flags,AI,could,QA,no,
+Sales analytics: by hour/day/channel/product,Analytics,must,"QA,PL,YU,KV",no,Dashboards from orders and bookings
+Menu engineering (profit vs popularity),Analytics,should,"YU,QA",no,
+"Booking analytics: covers,  no-shows vs prior period",Analytics,should,"KV,CM",yes," | BUILD: Statistics screen: covers, no-show rate by weekday, service, party size, lead time and source; repeat no-show guests; CSV export; guest counters"
+Multi-venue comparison dashboards,Analytics,could,"CM,PL,KK,YU",no,
+Inventory with stock movements and counts,Stock,should,"YU,QA,KK",no,Sale auto-deducts via recipes
+Waste (mermas) tracking,Stock,should,"YU,QA",no,
+Low stock alerts,Stock,should,"QA,PL,YU",no,
+Recipes and costing (escandallos) with live purchase prices,Stock,should,"YU,QA,KK",no,YU headline feature: supplier price change recalculates dish cost
+Supplier orders and purchasing,Purchasing,should,"YU,KK,QA",no,Digital orders; YU suggests cheaper alternate supplier
+Delivery note (albaran) OCR with price-deviation alerts,Purchasing,could,"YU,KK,QA",no,YU claims 85-90% accuracy. Use vision LLM
+Unit-price comparison across pack sizes,Purchasing,could,KK,no,EUR per base unit
+Supplier invoice capture and accountant export,Finance,could,"YU,QA",no,
+"Finance overview: EBITDA,  ratios,  costs",Finance,could,YU,no,
+Invoicing and VAT reports,Finance,should,"QA,PL",no,Regional tax rules
+Verifactu / TicketBAI compliance,Finance,could,"QA,PL",no,Spain-specific; legal duty for POS vendors. Dedicated work
+Staff scheduling (shifts),Workforce,should,"QA,KK,YU",no,KK: staffing from sales forecast per hour
+Time clock with geofence/PIN (legal working-time register),Workforce,should,"QA,KK,YU,PL",no,Spanish RDL 8/2019 requires it
+Absences and holidays,Workforce,should,"QA,KK,YU",no,
+Contracts and payroll documents with e-signature,Workforce,could,"YU,KK",no,
+Employee mobile app,Workforce,should,"QA,KK",no,Shifts + clock-in + tasks + training
+Task manager / shift checklists,Operations,should,"QA,KK,YU",no,Photos and incidents
+"Digital HACCP (APPCC): temperature logs,  alerts,  incidents",Compliance,should,"KK,YU,QA",no,Legal duty in EU (Reg. 852/2004). Inspection dossier export
+Audits and corrective actions,Compliance,could,"KK,YU",no,
+Allergen register and labelling,Compliance,could,"KK,YU",no,
+Staff training courses and certificates,Training,could,KK,no,Food-handler courses; content is licensable
+Internal communications with read receipts,Communication,could,KK,no,Announcements; team chat
+Document library,Communication,could,KK,no,
+"Central kitchen: batch production,  transfers,  lot traceability",Production,could,YU,no,Group/chain segment
+POS integration (import sales from existing POS),Integrations,should,"YU,CM,KK",no,YU and CM connect to the POS you already use
+Payments via Stripe,Integrations,must,"CM,QA",no,Official public API
+Public API / webhooks,Integrations,could,CM,no,CM gates API on higher tiers
+Subscription billing for the SaaS itself (plans and add-ons),Platform,must,"KV,QA,PL,KK,CM",no,Per-venue per-month; module add-ons. Stripe Billing
+Onboarding: import menu and set up venue,Platform,should,"QA,YU,KV,PL",no,All sell guided setup. Self-serve wizard is the clone's edge
+Mobile app for owner (dashboard on phone),Platform,could,"CM,QA,YU",no,PWA first
+Licensed training content and video library,Out of scope,skip,KK,no,Content owned by the original
+Network effects: consumer marketplace or discovery,Out of scope,skip,CM,no,Not offered by commission-free tools; skip
+"Partner deals (Google reserve,  Uber Eats,  Just Eat,  Glovo certified integrations)",Out of scope,skip,"QA,PL,CM",no,Need partner agreements. Use aggregator instead
+Proprietary hardware and bank terminal partnerships,Out of scope,skip,"PL,QA",no,Revolut/Square terminal integrations are commercial deals
+Customer data and logos/testimonials of the originals,Out of scope,skip,all,no,Never copied
+Seasonal opening calendars (winter / summer / Christmas) repeating yearly,Reservations,must,owner request,yes,"Priority rules: highest-priority schedule covering the date wins; closed weekday = closed | BUILD: Winter, summer, Christmas from the seed; editing the yearly seasons has no screen"
+"Manual open/close by date range (Semana Santa, Carnaval, Feria, Semana Blanca)",Reservations,must,owner request,yes,"One-off schedules (open dates) and closures (close dates); no code change needed | BUILD: Gestión: Abrir fechas (manager+), Cerrar fechas (host+), with preview"
+Combinable tables incl. partial combos (2 of 3 modules),Reservations,must,owner request,yes,Booking locks every module of the chosen combo | BUILD: Auto assignment and manual pick on the plan
+Guest chooses zone (Paseo / Terraza / Salón / any),Reservations,must,owner request,yes,BUILD: Cualquiera / Terraza / Paseo / Salón
+Zone closure by weather for a date,Reservations,should,owner request,yes,Guests already booked in a closed zone must be moved or told | BUILD: Gestión: Bloquear zona; the plan shows the closed overlay
+"Large-party request (over 10): accepted as pending, staff contact within 24h",Reservations,must,owner request,yes,"No table assigned until staff confirm; follow-up inbox for staff | BUILD: Over 10: pending request, 24 h follow-up list (Solicitudes), assign tables to confirm"
+"Guest pages in es, en, fr, de",Platform,must,owner request,yes,"Menu fields per language | BUILD: Booking, manage page and emails; staff screens are Spanish only"
+Manual table blocks for a time range (with warning if bookings overlap),Reservations,must,owner request,yes,block_tables(): refuses if reservations overlap unless forced; blocked tables are never offered or assigned | BUILD: Gestión: Bloquear mesas with affected-bookings preview
+"Staff creates reservations: chosen tables, any minute in service window, guest comments + internal staff comments",Reservations,must,owner request,yes,"Source phone / staff / walkin; skips the online grid and cover cap, never skips table conflicts | BUILD: S13: any minute in the service window, exact tables, comments + internal notes"
+Preview what a closure or zone block would affect before saving it,Reservations,must,owner request,yes,"closure_conflicts() | BUILD: Used by Cerrar fechas, Bloquear zona and Bloquear mesas"
+"Audit trail of manual changes (who blocked, closed, opened, edited a booking)",Platform,should,owner request,yes,Trigger-based; audit_log | BUILD: Logged without the actor; no history screen | OPS: actor recorded for every manual change (tested); history screen not built
+"Change or assign tables of an existing booking, confirm large-party requests",Reservations,must,owner request,yes,assign_tables() | BUILD: Agenda: Cambiar mesas / Asignar
+Privacy notice page and consent wording (RGPD) in 4 languages,Platform,must,operations,yes,/privacidad; controller details from environment; adviser review pending
+Data retention: anonymise inactive guests automatically,Platform,should,operations,yes,"purge_old_guests, run by the scheduled job; RETENTION_MONTHS"
+Health endpoint and configuration warnings,Platform,should,operations,yes,/api/health; detailed with the cron secret
+Pause online bookings with a notice (venue paused),Platform,should,operations,yes,guests see a notice and phone; staff keep working
+Printable day agenda (plan B),Reservations,should,operations,yes,Imprimir button + print stylesheet
+"Staff management by script (add, PIN, deactivate)",Platform,should,operations,partial,scripts/staff.mjs; no admin screen

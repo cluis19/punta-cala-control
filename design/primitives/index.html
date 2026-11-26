@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farito · primitivas de diseño</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<!-- Own icon set: simple 24px strokes drawn for this project (no third-party artwork). Production can swap in Lucide (MIT). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c3 0 5 1.8 5 4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 5h14v10h-9l-4 4v-4H5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 4h4l1.5 4-2 1.2a11 11 0 005.3 5.3L16 12.5l4 1.5v4c0 1-1 2-2 2C10 20 4 14 4 6c0-1 1-2 2-2z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+</svg>
+
+<div class="page">
+<header>
+  <div>
+    <h1 style="font:700 var(--text-3xl)/var(--lh-3xl) var(--font-sans)">Farito <span class="muted" style="font-weight:500">· primitivas</span></h1>
+    <p class="muted">Sistema de diseño del primer corte para Restaurante Punta Cala. Datos de ejemplo, ninguna reserva real.</p>
+  </div>
+  <div class="row-wrap" role="group" aria-label="Tema">
+    <div class="seg" id="theme-seg">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Oscuro</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1. TOKENS -->
+<section class="sec" aria-labelledby="h-tokens">
+  <h2 id="h-tokens">1 · Colores y tipografía</h2>
+  <p class="lead">Los colores se definen por rol, no por valor. Pensado para leerse al sol: texto casi negro azulado sobre arena clara, acento azul mar, y estados que nunca dependen solo del color.</p>
+  <div class="swatches" id="swatches"></div>
+  <div class="grid-2">
+    <div class="card stack">
+      <p style="font:700 var(--text-3xl)/var(--lh-3xl) var(--font-sans)">Mesa para dos</p>
+      <p style="font:700 var(--text-2xl)/var(--lh-2xl) var(--font-sans)">Reserva en Punta Cala</p>
+      <p style="font:650 var(--text-xl)/var(--lh-xl) var(--font-sans)">Sábado 16 de enero</p>
+      <p style="font:600 var(--text-lg)/var(--lh-lg) var(--font-sans)">Comida · 14:30</p>
+      <p>Cuerpo de texto a 16 px. Te esperamos en la Cala del Moral.</p>
+      <p class="muted" style="font-size:var(--text-sm)">Texto secundario a 14 px para ayudas y detalles.</p>
+      <p style="font:500 var(--text-xs)/var(--lh-xs) var(--font-sans)">Etiqueta pequeña a 12 px</p>
+    </div>
+    <div class="card stack">
+      <h3 class="label">Estados de mesa y de reserva</h3>
+      <div class="row-wrap">
+        <span class="badge badge-reserved"><svg class="icon" style="width:14px;height:14px"><use href="#i-clock"/></svg>Reservada</span>
+        <span class="badge badge-seated"><svg class="icon" style="width:14px;height:14px"><use href="#i-check"/></svg>Sentada</span>
+        <span class="badge badge-pending"><svg class="icon" style="width:14px;height:14px"><use href="#i-clock"/></svg>Por confirmar</span>
+        <span class="badge badge-noshow"><svg class="icon" style="width:14px;height:14px"><use href="#i-x"/></svg>No vino</span>
+        <span class="badge badge-cancelled">Cancelada</span>
+        <span class="badge badge-blocked"><svg class="icon" style="width:14px;height:14px"><use href="#i-lock"/></svg>Bloqueada</span>
+      </div>
+      <p class="hint">Cada estado lleva color, forma de borde, icono y palabra. Una persona daltónica o con mucho sol los distingue igual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. BASICS -->
+<section class="sec" aria-labelledby="h-basics">
+  <h2 id="h-basics">2 · Botones y formularios</h2>
+  <div class="grid-2">
+    <div class="card stack">
+      <h3 class="label">Botones (mínimo 44 px, acción principal 48 px)</h3>
+      <div class="row-wrap">
+        <button class="btn btn-primary btn-lg" type="button">Reservar mesa</button>
+        <button class="btn btn-secondary" type="button">Cancelar</button>
+        <button class="btn btn-ghost" type="button">Ver detalles</button>
+        <button class="btn btn-danger" type="button">Cerrar fechas</button>
+      </div>
+      <div class="row-wrap">
+        <button class="btn btn-primary is-loading" type="button" aria-busy="true">Guardando</button>
+        <button class="btn btn-primary" type="button" aria-disabled="true">Sin horas libres</button>
+        <button class="icon-btn" type="button" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button>
+        <button class="btn btn-secondary btn-sm" type="button">Compacto (escritorio)</button>
+      </div>
+    </div>
+    <div class="card stack">
+      <h3 class="label">Campos</h3>
+      <div class="field"><label for="f1">Nombre</label><input id="f1" class="input" value="Ana García" autocomplete="name"></div>
+      <div class="field"><label for="f2">Teléfono <span class="optional">(o email)</span></label><input id="f2" class="input" aria-invalid="true" aria-describedby="e2" value="+34 6"><span class="error-text" id="e2"><svg class="icon"><use href="#i-alert"/></svg>Falta el resto del número.</span></div>
+      <div class="field"><label for="f3">Comentarios <span class="optional">(opcional)</span></label><textarea id="f3" class="textarea" placeholder="Alergias, cumpleaños, carrito de bebé…"></textarea><span class="hint">Los verá el cliente en su reserva.</span></div>
+      <div class="field"><label for="f4">Notas internas <span class="internal-tag"><svg class="icon" style="width:14px;height:14px"><use href="#i-lock"/></svg>Solo personal</span></label><textarea id="f4" class="textarea internal" placeholder="Cliente habitual, mesa tranquila…"></textarea><span class="hint">El cliente nunca las ve.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. GUEST -->
+<section class="sec" aria-labelledby="h-guest">
+  <h2 id="h-guest">3 · Cliente (S01 a S05)</h2>
+  <p class="lead">Una columna, una decisión por pantalla, pulgar. Las horas se agrupan por hora del reloj: en verano un día tiene hasta 33 opciones.</p>
+  <div class="grid-2">
+
+    <!-- S02 -->
+    <div class="phone" id="phone-book" aria-label="Pantalla de reserva">
+      <div class="row spread"><div class="row"><button class="icon-btn" type="button" aria-label="Volver"><svg class="icon"><use href="#i-left"/></svg></button><strong style="font:700 var(--text-lg)/1 var(--font-sans)">Reservar en Punta Cala</strong></div>
+        <div class="lang" role="group" aria-label="Idioma"><button type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">EN</button><button type="button" aria-pressed="false">FR</button><button type="button" aria-pressed="false">DE</button></div></div>
+      <div class="field"><span class="label">¿Cuántos sois?</span>
+        <div class="row"><div class="stepper" role="group" aria-label="Número de personas"><button type="button" id="p-minus" aria-label="Una persona menos">−</button><output id="p-out" aria-live="polite">2</output><button type="button" id="p-plus" aria-label="Una persona más">+</button></div><span class="muted" id="p-help">personas</span></div></div>
+      <div class="field" id="zone-field"><span class="label">¿Dónde os apetece?</span>
+        <div class="choice" role="radiogroup" aria-label="Zona">
+          <label><input type="radio" name="zona" checked><span>Cualquiera<small>La mejor mesa disponible</small></span></label>
+          <label><input type="radio" name="zona"><span>Terraza, frente al mar<small>Playa y ventana</small></span></label>
+          <label><input type="radio" name="zona"><span>Paseo marítimo<small>Al aire libre, a pie de paseo</small></span></label>
+          <label><input type="radio" name="zona"><span>Salón<small>Interior, a cubierto</small></span></label>
+        </div></div>
+      <div class="field"><span class="label">Día</span><button class="btn btn-secondary btn-block" type="button" style="justify-content:space-between"><span class="row"><svg class="icon"><use href="#i-calendar"/></svg>Sábado 16 de enero</span><svg class="icon"><use href="#i-down"/></svg></button></div>
+      <div id="slots-block" class="stack">
+        <div class="row spread"><span class="label">Hora</span><div class="seg" role="tablist" aria-label="Servicio"><button role="tab" aria-selected="true" type="button" data-svc="comida">Comida</button><button role="tab" aria-selected="false" type="button" data-svc="cena">Cena</button></div></div>
+        <div class="slots" id="slots"></div>
+        <p class="hint">Las horas tachadas están completas. Sentamos hasta las 16:20 en la comida y hasta las 22:50 en la cena.</p>
+        <button class="btn btn-primary btn-lg btn-block" type="button" id="go-details">Continuar con 14:30</button>
+      </div>
+      <div id="request-block" class="stack" hidden>
+        <div class="banner banner-info" role="status"><svg class="icon icon-lg"><use href="#i-users"/></svg><div><strong>Grupos de más de 10 personas</strong>Recogemos tu solicitud y te contactamos en menos de 24 horas para definir los detalles.</div><span></span></div>
+        <div class="field"><label for="pref">Hora aproximada <span class="optional">(opcional)</span></label><select id="pref" class="select"><option>Comida, sobre las 14:30</option><option>Cena, sobre las 21:00</option></select></div>
+        <button class="btn btn-primary btn-lg btn-block" type="button">Enviar solicitud</button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <!-- S05 confirmed -->
+      <div class="phone" aria-label="Reserva confirmada">
+        <div class="banner banner-success" role="status"><svg class="icon icon-lg"><use href="#i-check"/></svg><div><strong>Reserva confirmada</strong>Te hemos enviado los datos por email.</div><span></span></div>
+        <div class="card stack">
+          <div><p class="muted" style="font-size:var(--text-sm)">Restaurante Punta Cala</p><p style="font:700 var(--text-xl)/var(--lh-xl) var(--font-sans)">Sábado 16 de enero · 14:30</p></div>
+          <div class="row-wrap"><span class="pill"><svg class="icon"><use href="#i-users"/></svg>4 personas</span><span class="pill">Terraza</span></div>
+          <p class="muted" style="font-size:var(--text-sm)">Cala del Moral, Rincón de la Victoria. Si no puedes venir, avísanos para liberar la mesa.</p>
+          <button class="btn btn-secondary btn-block" type="button"><svg class="icon"><use href="#i-calendar"/></svg>Añadir al calendario</button>
+          <button class="btn btn-ghost btn-block" type="button" style="color:var(--color-danger)">Cancelar reserva</button>
+        </div>
+      </div>
+      <!-- Request received -->
+      <div class="phone" aria-label="Solicitud recibida">
+        <div class="banner banner-warning" role="status"><svg class="icon icon-lg"><use href="#i-clock"/></svg><div><strong>Solicitud recibida</strong>Aún no es una reserva confirmada. Te contactamos en menos de 24 horas.</div><span></span></div>
+        <div class="card stack"><p style="font:700 var(--text-lg)/var(--lh-lg) var(--font-sans)">12 personas · sábado 16 de enero</p><p class="muted">Hora aproximada: comida, sobre las 14:30</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. STAFF -->
+<section class="sec" aria-labelledby="h-staff">
+  <h2 id="h-staff">4 · Personal (S11 a S13)</h2>
+  <p class="lead">El anfitrión trabaja de pie, con una mano y a pleno sol. Todo lo frecuente está a un toque: sentar, avisar, nueva reserva, bloquear.</p>
+  <div class="grid-2">
+    <!-- S11 login -->
+    <div class="phone" aria-label="Entrada con PIN">
+      <div style="text-align:center" class="stack"><p style="font:700 var(--text-xl)/var(--lh-xl) var(--font-sans)">Punta Cala</p><p class="muted">Introduce tu PIN</p></div>
+      <div class="pin-dots" aria-label="3 de 4 cifras"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="pin" role="group" aria-label="Teclado numérico">
+        <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><span></span><button type="button">0</button><button type="button" aria-label="Borrar"><svg class="icon icon-lg"><use href="#i-left"/></svg></button>
+      </div>
+    </div>
+
+    <!-- S12 agenda -->
+    <div class="phone" style="padding-bottom:0;overflow:hidden" aria-label="Agenda del día">
+      <div class="row spread"><div><p class="muted" style="font-size:var(--text-sm)">Hoy · invierno</p><strong style="font:700 var(--text-xl)/var(--lh-xl) var(--font-sans)">Sábado 16 de enero</strong></div><span class="pill"><svg class="icon"><use href="#i-users"/></svg>31 / 106</span></div>
+      <a class="banner banner-warning" href="#req" style="text-decoration:none" aria-label="2 solicitudes por confirmar"><svg class="icon icon-lg"><use href="#i-clock"/></svg><div><strong>2 solicitudes por confirmar</strong>Grupos de más de 10. Vence la primera en 5 h.</div><svg class="icon"><use href="#i-right"/></svg></a>
+      <div class="agenda">
+        <div class="res"><time>13:30</time><div><div class="who">Ana García <span class="badge badge-seated">Sentada</span></div><div class="meta"><span>4 pax</span><span>B1</span><span class="note-flag"><svg class="icon" style="width:12px;height:12px"><use href="#i-note"/></svg>Sin gluten</span></div></div><button class="icon-btn" type="button" aria-label="Más acciones para Ana García"><svg class="icon"><use href="#i-down"/></svg></button></div>
+        <div class="res"><time>14:00</time><div><div class="who">Familia Ruiz <span class="badge badge-reserved">Reservada</span></div><div class="meta"><span>4 pax</span><span>P1</span><svg class="icon" style="width:16px;height:16px" aria-label="Tiene nota interna"><use href="#i-lock"/></svg></div></div><button class="btn btn-primary btn-sm" style="min-height:44px" type="button">Sentar</button></div>
+        <div class="res"><time>14:20</time><div><div class="who">Luca Bianchi <span class="badge badge-reserved">Reservada</span></div><div class="meta"><span>6 pax</span><span>S1 (2 módulos)</span></div></div><button class="btn btn-primary btn-sm" style="min-height:44px" type="button">Sentar</button></div>
+        <div class="res is-pending"><time>14:30</time><div><div class="who">Grupo cumpleaños <span class="badge badge-pending">Por confirmar</span></div><div class="meta"><span>12 pax</span><span>sin mesa asignada</span></div></div><button class="btn btn-secondary btn-sm" style="min-height:44px" type="button">Asignar</button></div>
+        <div class="res is-cancelled"><time>15:00</time><div><div class="who">Pedro León <span class="badge badge-cancelled">Cancelada</span></div><div class="meta"><span>2 pax</span></div></div><span></span></div>
+      </div>
+      <div style="margin:0 calc(var(--space-4) * -1)"><nav class="bottomnav" aria-label="Principal">
+        <a href="#" aria-current="page"><svg class="icon icon-lg"><use href="#i-list"/></svg>Agenda</a>
+        <a href="#"><svg class="icon icon-lg"><use href="#i-plan"/></svg>Plano</a>
+        <a href="#"><svg class="icon icon-lg"><use href="#i-plus"/></svg>Nueva</a>
+        <a href="#"><svg class="icon icon-lg"><use href="#i-sliders"/></svg>Gestión</a></nav></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- S13 new reservation -->
+    <div class="sheet" aria-label="Nueva reserva" style="border-radius:var(--radius-lg)">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head"><h3>Nueva reserva</h3><button class="icon-btn" type="button" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="seg" role="group" aria-label="Origen" style="justify-self:start"><button type="button" aria-pressed="true">Teléfono</button><button type="button" aria-pressed="false">En el local</button></div>
+      <div class="field"><label for="n1">Nombre</label><input id="n1" class="input" value="Marta Soler"></div>
+      <div class="field"><label for="n2">Teléfono o email</label><input id="n2" class="input" inputmode="tel" value="+34 611 222 333"></div>
+      <div class="row"><div class="field" style="flex:1"><span class="label">Personas</span><div class="stepper" style="justify-self:start"><button type="button" aria-label="Una menos">−</button><output>4</output><button type="button" aria-label="Una más">+</button></div></div>
+        <div class="field" style="flex:1"><label for="n3">Hora</label><input id="n3" class="input" type="time" value="16:20"></div></div>
+      <p class="hint" style="margin-top:-8px">Como personal puedes poner cualquier minuto dentro del servicio, por ejemplo 16:20.</p>
+      <div class="field"><span class="label">Mesa</span><div class="seg" role="group" aria-label="Asignación"><button type="button" aria-pressed="true">Automática</button><button type="button" aria-pressed="false">Elegir en el plano</button></div></div>
+      <div class="field"><label for="n4">Comentarios <span class="optional">(los ve el cliente)</span></label><textarea id="n4" class="textarea">Cumpleaños, traer tarta a las 15:30.</textarea></div>
+      <div class="field"><label for="n5">Notas internas <span class="internal-tag"><svg class="icon" style="width:14px;height:14px"><use href="#i-lock"/></svg>Solo personal</span></label><textarea id="n5" class="textarea internal">Avisar a cocina por la tarta.</textarea></div>
+      <button class="btn btn-primary btn-lg btn-block" type="button">Guardar reserva</button>
+    </div>
+
+    <!-- Manual controls -->
+    <div class="stack">
+      <div class="phone" aria-label="Gestión">
+        <strong style="font:700 var(--text-xl)/var(--lh-xl) var(--font-sans)">Gestión</strong>
+        <div class="stack" style="gap:var(--space-2)">
+          <button class="btn btn-secondary btn-block" type="button" style="justify-content:flex-start;min-height:56px"><svg class="icon icon-lg"><use href="#i-calendar"/></svg>Abrir fechas<span class="muted" style="margin-left:auto;font-weight:400;font-size:var(--text-sm)">Semana Santa, Feria…</span></button>
+          <button class="btn btn-secondary btn-block" type="button" style="justify-content:flex-start;min-height:56px"><svg class="icon icon-lg"><use href="#i-ban"/></svg>Cerrar fechas<span class="muted" style="margin-left:auto;font-weight:400;font-size:var(--text-sm)">día, turno o zona</span></button>
+          <button class="btn btn-secondary btn-block" type="button" style="justify-content:flex-start;min-height:56px"><svg class="icon icon-lg"><use href="#i-lock"/></svg>Bloquear mesas<span class="muted" style="margin-left:auto;font-weight:400;font-size:var(--text-sm)">por horas</span></button>
+          <button class="btn btn-secondary btn-block" type="button" style="justify-content:flex-start;min-height:56px"><svg class="icon icon-lg"><use href="#i-sun"/></svg>Bloquear zona<span class="muted" style="margin-left:auto;font-weight:400;font-size:var(--text-sm)">viento, lluvia</span></button>
+        </div>
+        <p class="hint">Antes de guardar un cierre o un bloqueo verás a quién afecta.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Cerrar fechas sheet with calendar + affected -->
+    <div class="sheet" aria-label="Cerrar fechas" style="border-radius:var(--radius-lg)">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <div class="sheet-head"><h3>Cerrar fechas</h3><button class="icon-btn" type="button" aria-label="Cerrar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="field"><span class="label">Qué cerrar</span><div class="seg" role="group" aria-label="Alcance"><button type="button" aria-pressed="true">Todo el local</button><button type="button" aria-pressed="false">Un turno</button><button type="button" aria-pressed="false">Una zona</button></div></div>
+      <div class="cal" id="cal-range"></div>
+      <div class="field"><label for="why">Motivo <span class="optional">(opcional)</span></label><input id="why" class="input" value="Carnaval"></div>
+      <div class="banner banner-warning" role="status"><svg class="icon icon-lg"><use href="#i-alert"/></svg><div><strong>3 reservas afectadas</strong>Avisa a estos clientes antes o después de guardar.</div><span></span></div>
+      <ul class="affected" aria-label="Reservas afectadas">
+        <li><span><strong>Marta Soler</strong> · 4 pax · vie 22 · 14:00</span><span class="badge badge-reserved">Reservada</span></li>
+        <li><span><strong>Iván Cruz</strong> · 2 pax · sáb 23 · 13:30</span><span class="badge badge-reserved">Reservada</span></li>
+        <li><span><strong>Grupo Navarro</strong> · 12 pax · dom 24 · 14:30</span><span class="badge badge-pending">Por confirmar</span></li>
+      </ul>
+      <button class="btn btn-danger btn-lg btn-block" type="button">Cerrar 3 días</button>
+    </div>
+
+    <div class="stack">
+      <div class="modal" role="dialog" aria-labelledby="m-t" aria-describedby="m-d">
+        <h3 id="m-t" style="font:700 var(--text-xl)/var(--lh-xl) var(--font-sans)">¿Bloquear la mesa P2?</h3>
+        <p id="m-d">Tiene una reserva de Sofía a las 14:00. Si la bloqueas, tendrás que moverla a otra mesa o avisar a la clienta.</p>
+        <div class="row-wrap" style="justify-content:flex-end"><button class="btn btn-secondary" type="button">Volver</button><button class="btn btn-danger" type="button">Bloquear igualmente</button></div>
+      </div>
+      <div class="toast" role="status"><svg class="icon"><use href="#i-check"/></svg>Reserva guardada. Mesa P4.<button type="button">Deshacer</button></div>
+      <div class="banner banner-danger" role="alert"><svg class="icon icon-lg"><use href="#i-alert"/></svg><div><strong>Esa mesa ya está ocupada</strong>Elige otra o deja la asignación automática.</div><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PLAN -->
+<section class="sec" aria-labelledby="h-plan">
+  <h2 id="h-plan">5 · Plano de sala (S14)</h2>
+  <p class="lead">Es el plano que dibujó el dueño, con los mismos nombres y capacidades. Los módulos de 2 plazas que se juntan (B1, S1, S4, S8…) se ven unidos. Toca una mesa para elegirla; en S4 puedes tocar solo dos módulos contiguos.</p>
+  <div class="plan-wrap" id="plan">
+    <div class="row spread" style="margin-bottom:var(--space-3);flex-wrap:wrap">
+      <div class="seg" role="tablist" aria-label="Zona">
+        <button role="tab" type="button" data-zone="paseo" aria-selected="false">Paseo</button>
+        <button role="tab" type="button" data-zone="terraza" aria-selected="false">Terraza</button>
+        <button role="tab" type="button" data-zone="salon" aria-selected="true">Salón</button>
+      </div>
+      <button class="btn btn-secondary" type="button" data-close-zone aria-pressed="false"><svg class="icon"><use href="#i-sun"/></svg><span>Cerrar zona (simulación)</span></button>
+    </div>
+    <div data-plan-svg></div>
+    <p class="hint" data-selected role="status" aria-live="polite" style="margin-top:var(--space-2)"></p>
+    <div class="legend" aria-label="Leyenda">
+      <span><i class="sw"></i>Libre</span><span><i class="sw reserved"></i>Reservada</span><span><i class="sw seated"></i>Sentada</span><span><i class="sw pending"></i>Por confirmar</span><span><i class="sw blocked"></i>Bloqueada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. FEEDBACK -->
+<section class="sec" aria-labelledby="h-fb">
+  <h2 id="h-fb">6 · Estados vacíos, carga y tabla</h2>
+  <div class="grid-2">
+    <div class="empty"><svg class="icon icon-lg" style="color:var(--color-text-muted)"><use href="#i-calendar"/></svg><h3>Hoy no abrimos</h3><p class="muted">No hay servicio este día. Si quieres abrir, usa «Abrir fechas» en Gestión.</p><button class="btn btn-secondary" type="button">Abrir fechas</button></div>
+    <div class="stack"><div class="skeleton" style="height:72px"></div><div class="skeleton" style="height:72px"></div><div class="skeleton" style="height:72px"></div><p class="hint">Cargando la agenda…</p></div>
+  </div>
+  <div class="table-wrap" role="region" aria-label="Clientes (desliza para ver más columnas)" tabindex="0">
+  <table class="table"><thead><tr><th scope="col">Cliente</th><th scope="col">Visitas</th><th scope="col">No vino</th><th scope="col">Alergias</th><th scope="col">Idioma</th></tr></thead>
+    <tbody><tr><td>Ana García</td><td>6</td><td>0</td><td>Sin gluten</td><td>ES</td></tr><tr><td>Luca Bianchi</td><td>2</td><td>0</td><td>—</td><td>EN</td></tr><tr><td>Marie Dubois</td><td>1</td><td>0</td><td>Marisco</td><td>FR</td></tr></tbody></table>
+  </div>
+</section>
+</div>
+
+<script src="floorplan.js"></script>
+<script>
+(function () {
+  /* theme */
+  const root = document.documentElement;
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.themeSet; v === 'auto' ? root.removeAttribute('data-theme') : root.setAttribute('data-theme', v);
+    document.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  /* swatches */
+  const roles = ['bg','surface','surface-2','border','border-input','text','text-muted','accent','accent-hover','on-accent','accent-soft','on-accent-soft','danger','danger-soft','on-danger-soft','success','success-soft','on-success-soft','warning-soft','on-warning-soft','warning-border','focus-ring'];
+  document.getElementById('swatches').innerHTML = roles.map(r => `<div class="swatch"><i style="background:var(--color-${r})"></i><span><strong>${r}</strong></span></div>`).join('');
+
+  /* slots grouped by hour */
+  const unavailable = new Set(['14:00','14:10','14:20','15:40']);
+  function build(svc) {
+    const range = svc === 'comida' ? [[13,30],[16,20]] : [[20,30],[22,50]];
+    const groups = {};
+    for (let m = range[0][0]*60 + range[0][1]; m <= range[1][0]*60 + range[1][1]; m += 10) { const h = Math.floor(m/60); (groups[h] = groups[h] || []).push(String(h).padStart(2,'0') + ':' + String(m%60).padStart(2,'0')); }
+    return Object.entries(groups).map(([h, list]) => `<div class="slot-group" role="group" aria-labelledby="g${h}"><h4 id="g${h}">${h} h</h4><div class="slot-grid">${list.map(t => `<button type="button" class="slot" aria-pressed="${t==='14:30'}" ${(svc==='comida'&&unavailable.has(t))?'disabled aria-label="'+t+', completa"':''}>${t}</button>`).join('')}</div></div>`).join('');
+  }
+  const slots = document.getElementById('slots'), go = document.getElementById('go-details');
+  function paint(svc) { slots.innerHTML = build(svc); wire(); if (svc !== 'comida') { go.textContent = 'Elige una hora'; go.setAttribute('aria-disabled','true'); } else { go.textContent = 'Continuar con 14:30'; go.removeAttribute('aria-disabled'); } }
+  function wire() { slots.querySelectorAll('.slot:not(:disabled)').forEach(b => b.addEventListener('click', () => { slots.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); go.textContent = 'Continuar con ' + b.textContent; go.removeAttribute('aria-disabled'); })); }
+  document.querySelectorAll('[data-svc]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-svc]').forEach(x => x.setAttribute('aria-selected', String(x===b))); paint(b.dataset.svc); }));
+  paint('comida');
+
+  /* party stepper + large party request */
+  let party = 2; const out = document.getElementById('p-out'), minus = document.getElementById('p-minus'), plus = document.getElementById('p-plus');
+  function setParty(n) { party = Math.max(1, Math.min(40, n)); out.textContent = party; minus.disabled = party <= 1; plus.disabled = party >= 40;
+    const big = party > 10; document.getElementById('slots-block').hidden = big; document.getElementById('request-block').hidden = !big; document.getElementById('zone-field').hidden = big;
+    document.getElementById('p-help').textContent = big ? 'personas (solicitud)' : (party === 1 ? 'persona' : 'personas'); }
+  minus.addEventListener('click', () => setParty(party - 1)); plus.addEventListener('click', () => setParty(party + 1)); setParty(2);
+
+  /* calendars: January 2027. Open: Navidad Wed-Sun until 10 Jan, then winter Fri-Sun */
+  function calendar(host, mode) {
+    const first = new Date(2027, 0, 1), dows = ['L','M','X','J','V','S','D'];
+    let html = `<div class="cal-head"><button class="icon-btn" type="button" aria-label="Mes anterior"><svg class="icon"><use href="#i-left"/></svg></button><h3>enero 2027</h3><button class="icon-btn" type="button" aria-label="Mes siguiente"><svg class="icon"><use href="#i-right"/></svg></button></div><div class="cal-grid" role="grid">` + dows.map(d => `<span class="cal-dow" role="columnheader">${d}</span>`).join('');
+    const lead = (first.getDay() + 6) % 7; for (let i = 0; i < lead; i++) html += '<span></span>';
+    for (let d = 1; d <= 31; d++) {
+      const dt = new Date(2027, 0, d), wd = dt.getDay(); const open = d <= 10 ? [3,4,5,6,0].includes(wd) : [5,6,0].includes(wd);
+      const names = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+      if (mode === 'pick') { const sel = d === 16; html += `<button type="button" class="cal-day" ${open ? '' : 'disabled'} aria-pressed="${sel}" aria-label="${names[wd]} ${d} de enero${open ? '' : ', cerrado'}" ${d === 14 ? 'data-today="true"' : ''}>${d}</button>`; }
+      else { const inRange = open && d >= 22 && d <= 24; html += `<button type="button" class="cal-day" ${inRange ? 'aria-pressed="true"' : ''} ${open ? '' : 'disabled'} aria-label="${names[wd]} ${d} de enero${open ? '' : ', ya cerrado'}${inRange ? ', seleccionado' : ''}">${d}</button>`; }
+    }
+    host.innerHTML = html + `</div><div class="cal-legend"><span>Tachado: sin servicio</span><span>Azul: seleccionado</span></div>`;
+  }
+  calendar(document.getElementById('cal-range'), 'range');
+
+  FloorPlan.mount(document.getElementById('plan'), { zone: 'salon' });
+})();
+</script>
+</body>
+</html>
