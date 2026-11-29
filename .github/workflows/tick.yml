@@ -1,0 +1,12 @@
+# Runs the scheduled job (reminders, waiting list, email/SMS sending, data retention) every 5 minutes.
+# Vercel's free (Hobby) plan only allows one cron per day, so this calls the same endpoint from GitHub.
+# Needs two repository secrets: APP_URL (e.g. https://farito-punta-cala.vercel.app) and CRON_SECRET (the same value as in Vercel).
+name: tick
+on:
+  schedule: [{ cron: '*/5 * * * *' }]
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 50 -X POST "${{ secrets.APP_URL }}/api/jobs/tick" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"

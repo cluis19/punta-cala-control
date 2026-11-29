@@ -81,7 +81,8 @@ Sin esto la aplicación solo envía email. Con Twilio, cada aviso (recordatorio 
 
 La ruta `/api/jobs/tick` envía los emails pendientes, genera el recordatorio de 24 horas y anonimiza clientes antiguos. Debe llamarse **cada 5 minutos**.
 
-- **Vercel Pro:** ya está configurado en `app/vercel.json` (`*/5 * * * *`); Vercel envía solo la cabecera `Authorization: Bearer $CRON_SECRET`.
+- **Vercel Pro:** cambia `app/vercel.json` a `*/5 * * * *`; Vercel envía solo la cabecera `Authorization: Bearer $CRON_SECRET`.
+- **Vercel Hobby (gratis):** solo permite una vez al día (así está ahora). Para cada 5 minutos usa el flujo de GitHub incluido (`.github/workflows/tick.yml`): en el repositorio, *Settings → Secrets and variables → Actions*, crea `APP_URL` y `CRON_SECRET`.
 - **Vercel Hobby** (gratis) solo permite tareas diarias. Alternativas gratuitas: GitHub Actions o cron-job.org llamando a
 
 ```bash
